@@ -3,14 +3,15 @@ from langchain.chat_models import init_chat_model
 from langchain_core.output_parsers import StrOutputParser
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_community.vectorstores import FAISS
-from langchain_voyageai import VoyageAIEmbeddings
+# from langchain_voyageai import VoyageAIEmbeddings
+from langchain_openai import OpenAIEmbeddings
 from common import CFG, INDEX_DIR
 
 
 def load_retriever():
     if not INDEX_DIR.exists():
         raise FileNotFoundError("找不到 index，請先執行 python ingest.py")
-    emb = VoyageAIEmbeddings(model=CFG["embedding_model"])
+    emb = OpenAIEmbeddings(model=CFG["embedding_model"])
     db = FAISS.load_local(str(INDEX_DIR), emb, allow_dangerous_deserialization=True)  # 自己建的索引，可信
     return db.as_retriever(search_kwargs={"k": CFG["top_k"]})
 

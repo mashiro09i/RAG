@@ -3,8 +3,8 @@ from pathlib import Path
 import yaml
 from dotenv import load_dotenv
 
-HERE = Path(__file__).parent          # labs/lab06_linebot
-ROOT = HERE.parents[1]                # 專案根目錄
+HERE = Path(__file__).parent          # 專案根目錄（包含 config.yaml、rawdata/ 與 index/）
+ROOT = HERE
 
 # 先找本資料夾的 .env，沒有就退回專案根目錄的 .env
 load_dotenv(HERE / ".env") if (HERE / ".env").exists() else load_dotenv(ROOT / ".env")

@@ -2,12 +2,14 @@
 
 # --- LLM（provider:model 寫法，交給 init_chat_model 解析）---
 # 預設 Anthropic（需要 ANTHROPIC_API_KEY）
-llm_model: "anthropic:claude-haiku-5-5"
+# llm_model: "anthropic:claude-haiku-5-5"
+llm_model: "openai:gpt-6.2-sol"
 # 想改用 OpenAI：1) pip install langchain-openai  2) .env 加 OPENAI_API_KEY
 #   3) 把上面改成 "openai:<你帳號可用的模型名稱>"（型號請查 OpenAI 官方文件）
 
 # --- Embedding（Voyage）---
-embedding_model: "voyage-4"
+# embedding_model: "voyage-4"
+embedding_model: "text-embedding-3-small"
 
 # --- 切塊與檢索 ---
 chunk_size: 1000
@@ -17,7 +19,7 @@ top_k: 4
 ingest_batch_size: 32
 
 # --- 路徑 ---
-pdf_path: "rawdata/cbh-gcb-eng.pdf"      # 相對於專案根目錄
+pdf_path: "rawdata/cbh-gcb-eng.pdf"       # 相對於專案根目錄
 index_dir: "index"                        # 相對於 lab06_linebot/
 
 # --- Prompt ---

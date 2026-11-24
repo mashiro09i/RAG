@@ -1,9 +1,10 @@
 """建索引：PDF -> 切塊 -> Voyage embedding -> FAISS 存檔。執行：python ingest.py"""
 import time
-from voyageai.error import RateLimitError
+from openai import RateLimitError
 from langchain_community.document_loaders import PyPDFLoader
 from langchain_text_splitters import RecursiveCharacterTextSplitter
-from langchain_voyageai import VoyageAIEmbeddings
+# from langchain_voyageai import VoyageAIEmbeddings
+from langchain_openai import OpenAIEmbeddings
 from langchain_community.vectorstores import FAISS
 from common import CFG, ROOT, INDEX_DIR
 
@@ -20,14 +21,18 @@ def embed_with_retry(fn, n):
 
 
 t0 = time.time()
-pages = PyPDFLoader(str(ROOT / CFG["pdf_path"])).load()   # 每頁一個 Document，metadata 有 page（從 0 起算）
+pdf_path = ROOT / CFG["pdf_path"]
+if not pdf_path.is_file():
+    raise FileNotFoundError(f"找不到 PDF：{pdf_path}，請確認 config.yaml 的 pdf_path")
+pages = PyPDFLoader(str(pdf_path)).load()   # 每頁一個 Document，metadata 有 page（從 0 起算）
 print(f"載入 {len(pages)} 頁")
 
 splitter = RecursiveCharacterTextSplitter(chunk_size=CFG["chunk_size"], chunk_overlap=CFG["chunk_overlap"])
 chunks = splitter.split_documents(pages)                  # 切塊後 metadata 會保留
 print(f"切成 {len(chunks)} 個 chunk（範例：PDF 第 {chunks[0].metadata['page'] + 1} 頁）")
 
-emb = VoyageAIEmbeddings(model=CFG["embedding_model"], batch_size=CFG["ingest_batch_size"])
+# emb = OpenAIEmbeddings(model=CFG["embedding_model"], batch_size=CFG["ingest_batch_size"])
+emb = OpenAIEmbeddings(model=CFG["embedding_model"], dimensions=1536, check_embedding_ctx_length=False)
 size = CFG["ingest_batch_size"]
 batches = [chunks[i:i + size] for i in range(0, len(chunks), size)]
 db = None
