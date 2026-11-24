@@ -1,0 +1,73 @@
+C:\Users\user\Desktop\_20261026_RAG_Linebot\labs\lab06_linebot\ingest.py:4: DeprecationWarning: `langchain-community` is being sunset and is no longer actively maintained. See https://github.com/langchain-ai/langchain-community/issues/674 for details and migration guidance toward standalone integration packages.
+  from langchain_community.document_loaders import PyPDFLoader
+載入 366 頁
+切成 1088 個 chunk（範例：PDF 第 1 頁）
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+第 1/34 批，累計 32 chunks
+限速，等 65 秒後重試第 2 批（第 1 次）
+第 2/34 批，累計 64 chunks
+限速，等 65 秒後重試第 3 批（第 1 次）
+第 3/34 批，累計 96 chunks
+限速，等 65 秒後重試第 4 批（第 1 次）
+第 4/34 批，累計 128 chunks
+限速，等 65 秒後重試第 5 批（第 1 次）
+第 5/34 批，累計 160 chunks
+限速，等 65 秒後重試第 6 批（第 1 次）
+第 6/34 批，累計 192 chunks
+限速，等 65 秒後重試第 7 批（第 1 次）
+第 7/34 批，累計 224 chunks
+限速，等 65 秒後重試第 8 批（第 1 次）
+第 8/34 批，累計 256 chunks
+限速，等 65 秒後重試第 9 批（第 1 次）
+第 9/34 批，累計 288 chunks
+限速，等 65 秒後重試第 10 批（第 1 次）
+第 10/34 批，累計 320 chunks
+限速，等 65 秒後重試第 11 批（第 1 次）
+第 11/34 批，累計 352 chunks
+限速，等 65 秒後重試第 12 批（第 1 次）
+第 12/34 批，累計 384 chunks
+限速，等 65 秒後重試第 13 批（第 1 次）
+第 13/34 批，累計 416 chunks
+限速，等 65 秒後重試第 14 批（第 1 次）
+第 14/34 批，累計 448 chunks
+限速，等 65 秒後重試第 15 批（第 1 次）
+第 15/34 批，累計 480 chunks
+限速，等 65 秒後重試第 16 批（第 1 次）
+第 16/34 批，累計 512 chunks
+限速，等 65 秒後重試第 17 批（第 1 次）
+第 17/34 批，累計 544 chunks
+限速，等 65 秒後重試第 18 批（第 1 次）
+第 18/34 批，累計 576 chunks
+限速，等 65 秒後重試第 19 批（第 1 次）
+第 19/34 批，累計 608 chunks
+限速，等 65 秒後重試第 20 批（第 1 次）
+第 20/34 批，累計 640 chunks
+限速，等 65 秒後重試第 21 批（第 1 次）
+第 21/34 批，累計 672 chunks
+限速，等 65 秒後重試第 22 批（第 1 次）
+第 22/34 批，累計 704 chunks
+限速，等 65 秒後重試第 23 批（第 1 次）
+第 23/34 批，累計 736 chunks
+限速，等 65 秒後重試第 24 批（第 1 次）
+第 24/34 批，累計 768 chunks
+限速，等 65 秒後重試第 25 批（第 1 次）
+第 25/34 批，累計 800 chunks
+限速，等 65 秒後重試第 26 批（第 1 次）
+第 26/34 批，累計 832 chunks
+限速，等 65 秒後重試第 27 批（第 1 次）
+第 27/34 批，累計 864 chunks
+限速，等 65 秒後重試第 28 批（第 1 次）
+第 28/34 批，累計 896 chunks
+限速，等 65 秒後重試第 29 批（第 1 次）
+第 29/34 批，累計 928 chunks
+限速，等 65 秒後重試第 30 批（第 1 次）
+第 30/34 批，累計 960 chunks
+限速，等 65 秒後重試第 31 批（第 1 次）
+第 31/34 批，累計 992 chunks
+限速，等 65 秒後重試第 32 批（第 1 次）
+第 32/34 批，累計 1024 chunks
+限速，等 65 秒後重試第 33 批（第 1 次）
+第 33/34 批，累計 1056 chunks
+限速，等 65 秒後重試第 34 批（第 1 次）
+第 34/34 批，累計 1088 chunks
+完成，已存到 C:\Users\user\Desktop\_20261026_RAG_Linebot\labs\lab06_linebot\index，耗時 2228.9 秒
