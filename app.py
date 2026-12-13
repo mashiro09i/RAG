@@ -38,8 +38,8 @@ async def callback(request: Request):
     for event in events:
         if isinstance(event, MessageEvent) and isinstance(event.message, TextMessageContent):
             try:
-                text, pages = get_answer()(event.message.text)
-                reply = format_reply(text, pages)
+                text, sources = get_answer()(event.message.text)
+                reply = format_reply(text, sources)
             except Exception as e:  # 教學用：錯誤直接回給使用者方便除錯
                 reply = f"系統錯誤：{e}"
             with ApiClient(line_conf) as client:

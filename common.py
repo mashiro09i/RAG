@@ -1,13 +1,48 @@
-"""共用：讀 .env 與 config.yaml。"""
+"""共用設定、Embedding 初始化與中英雙語分詞工具。"""
+import logging
+import re
 from pathlib import Path
+
+import jieba
 import yaml
 from dotenv import load_dotenv
+from langchain_openai import OpenAIEmbeddings
+from langchain_voyageai import VoyageAIEmbeddings
+
+jieba.setLogLevel(logging.WARNING)
 
 HERE = Path(__file__).parent          # 專案根目錄（包含 config.yaml、rawdata/ 與 index/）
 ROOT = HERE
 
-# 先找本資料夾的 .env，沒有就退回專案根目錄的 .env
 load_dotenv(HERE / ".env") if (HERE / ".env").exists() else load_dotenv(ROOT / ".env")
 
 CFG = yaml.safe_load((HERE / "config.yaml").read_text(encoding="utf-8"))
 INDEX_DIR = HERE / CFG["index_dir"]
+RAWDATA_DIR = ROOT / CFG.get("rawdata_dir", "rawdata")
+
+_EN_TOKEN_RE = re.compile(r"[a-z0-9]+(?:[.\-_][a-z0-9]+)*")
+_CJK_RUN_RE = re.compile(r"[\u4e00-\u9fff]+")
+
+
+def get_embeddings():
+    """依 config.yaml 的 embedding_model 自動選擇 Voyage 或 OpenAI，確保建索引與查詢一致。"""
+    model = CFG["embedding_model"]
+    if model.startswith("voyage-"):
+        return VoyageAIEmbeddings(model=model, batch_size=CFG.get("ingest_batch_size", 64))
+    return OpenAIEmbeddings(
+        model=model,
+        dimensions=CFG.get("embedding_dimensions", 1536),
+        check_embedding_ctx_length=False,
+    )
+
+
+def tokenize_bilingual(text: str) -> list[str]:
+    """中英雙語 BM25 分詞：保留英文/規格代碼（如 BSL-3、DRM2.1），中文以 jieba 搜尋模式切詞。"""
+    lowered = text.lower()
+    tokens = _EN_TOKEN_RE.findall(lowered)
+    for run in _CJK_RUN_RE.findall(text):
+        for seg in jieba.cut_for_search(run):
+            seg = seg.strip()
+            if seg:
+                tokens.append(seg)
+    return tokens
