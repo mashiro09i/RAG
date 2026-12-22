@@ -1,0 +1,63 @@
+[
+  {
+    "question": "台灣《實驗室生物安全規範》3.2.1 對阻隔屏障上的可開啟窗戶有什麼要求？",
+    "relevant_sources": ["實驗室生物安全規範_110.06.04"],
+    "relevant_clause_ids": ["3.2.1"]
+  },
+  {
+    "question": "台灣生物安全指引 20.8.6 新設立 BSAT 實驗室或保存場所何時可以啟用？",
+    "relevant_sources": ["實驗室生物安全指引_110.12.21"],
+    "relevant_clause_ids": ["20.8.6"]
+  },
+  {
+    "question": "CBS 5.1.7 在 BSC 無法依 NSF/ANSI 49 認證時，應驗證哪些規格？",
+    "relevant_sources": ["canadian-biosafety-standard-third-edition.pdf"],
+    "relevant_clause_ids": ["5.1.7"]
+  },
+  {
+    "question": "CBS Matrix 3.2.1 的生物危害標示應設在哪些位置，適用哪些 CL 等級？",
+    "relevant_sources": ["canadian-biosafety-standard-third-edition.pdf"],
+    "relevant_clause_ids": ["3.2.1"]
+  },
+  {
+    "question": "加拿大生物安全手冊 13.2.3.1 說明 clean/dirty dual corridor 設計的用途是什麼？",
+    "relevant_sources": ["cbh-gcb-eng.pdf"],
+    "relevant_clause_ids": ["13.2.3.1"]
+  },
+  {
+    "question": "DRM2 第 6.6.6 節對 BSL-3/ABSL-3 前室位置和相對壓力有什麼要求？",
+    "relevant_sources": ["DRM2.108022024.pdf"],
+    "relevant_clause_ids": ["6.6.6"]
+  },
+  {
+    "question": "DRM2 第 6.6.7 節對 BSL-3/ABSL-3 排氣系統的設計要求是什麼？",
+    "relevant_sources": ["DRM2.108022024.pdf"],
+    "relevant_clause_ids": ["6.6.7"]
+  },
+  {
+    "question": "DRM Desk Guide 第 6.6 節要求 BSL-3/ABSL-3 通風氣流往哪個方向，並要避免什麼情況？",
+    "relevant_sources": ["DRMDeskGuide1.0.pdf"],
+    "relevant_clause_ids": ["6.6"]
+  },
+  {
+    "question": "比較台灣規範與 CBS 對阻隔區域入口標示的要求。",
+    "relevant_sources": ["實驗室生物安全規範_110.06.04", "canadian-biosafety-standard-third-edition.pdf"],
+    "relevant_clause_ids": ["3.2.1"],
+    "require_all_sources": true
+  },
+  {
+    "question": "CBH 對 BSL-3 高阻隔區域發生壓差或 containment loss 時提到哪些警示方式？",
+    "relevant_sources": ["cbh-gcb-eng.pdf"],
+    "relevant_clause_ids": []
+  },
+  {
+    "question": "台灣規範第 5 章 BSL-3 實驗室每年需要執行哪些性能與查證測試？",
+    "relevant_sources": ["實驗室生物安全規範_110.06.04"],
+    "relevant_clause_ids": ["5.1.1"]
+  },
+  {
+    "question": "CBS Matrix 3.2.1 的 biohazard warning signage 適用哪些 containment levels？",
+    "relevant_sources": ["canadian-biosafety-standard-third-edition.pdf"],
+    "relevant_clause_ids": ["3.2.1"]
+  }
+]

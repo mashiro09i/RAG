@@ -1,14 +1,14 @@
 # 所有可調參數集中在這裡，程式碼不寫死
 
 # --- LLM（provider:model 寫法，交給 init_chat_model 解析）---
-llm_model: "openai:gpt-6.2-sol"
+llm_model: "openai:gpt-6.1-terra"
 # 查詢擴展 / 跨語言翻譯用的輕量模型（留空則與 llm_model 相同）
-query_llm_model: ""
+query_llm_model: "openai:gpt-6-luna"
 
 # --- Embedding（支援 OpenAI text-embedding-* 與 voyage-*，會自動切換）---
-# 若使用 Voyage 免費帳號（3 RPM / 10K TPM），可改為 "voyage-3-lite" 並將 ingest_batch_size 調為 32~40
-embedding_model: "text-embedding-3-small"
-embedding_dimensions: 1536
+# Voyage 無付款方式時可能只有 3 RPM / 10K TPM；此時應先用 --bm25-only，否則向量建置會很慢或被限流。
+embedding_model: "voyage-4-lite"
+embedding_dimensions: 1024
 
 # --- 彈性階層式切塊（Parent-Child / Small-to-Big）---
 # Child chunk：用於精準向量 + BM25 匹配
@@ -24,12 +24,104 @@ vector_top_n: 20          # 每個查詢從 FAISS 取幾筆候選
 bm25_top_n: 20            # 每個查詢從 BM25 取幾筆候選
 rrf_k: 60                 # Reciprocal Rank Fusion 平滑常數
 rerank_candidates: 24     # 送進 Reranker 的候選數
-enable_query_expansion: true   # 中英雙語查詢擴展與同義詞改寫
+enable_query_expansion: false  # 省下每題一次 LLM 呼叫；詞典及雙語 BM25 仍運作，需要時再開啟
 enable_rerank: true            # 使用 Voyage Reranker 精排（需要 VOYAGE_API_KEY）
 rerank_model: "rerank-2-lite"
+max_per_source: 3
+max_source_references: 5
+relation_hops: 1
+relation_max_per_hit: 2
+relation_max_total: 4
+
+# --- 按文件實際結構指定解析器與檢索角色 ---
+document_profiles:
+  實驗室生物安全規範:
+    partition: tw_core
+    doc_role: tw_primary_standard
+    lang: zh-TW
+    content_type: legal_matrix
+    priority: 1.0
+    section_regex: '^(?:第\s*\d+\s*章\s*\S.*|\d+\.\d+\s+\S.*|附錄\s*1.*)$'
+    related_documents: [canadian-biosafety-standard]
+  實驗室生物安全指引:
+    partition: tw_core
+    doc_role: tw_handbook
+    lang: zh-TW
+    content_type: narrative
+    priority: 0.95
+    section_regex: '^(?:第\s*\d+\s*章\s*\S.*|\d+\.\d+(?:\.\d+){0,2}\s+\S.*)$'
+    related_documents: [cbh-gcb-eng]
+  canadian-biosafety-standard:
+    partition: en_standard
+    doc_role: en_primary_standard
+    lang: en
+    content_type: legal_matrix
+    priority: 0.9
+    section_regex: '^(?:CHAPTER\s+\d+\s*[–:-].*|\d+\.\d+\s+\S.*|Matrix\s+\d+\.\d+.*)$'
+    related_documents: [cbh-gcb-eng]
+  DRM2.108022024:
+    partition: en_standard
+    doc_role: en_design_standard
+    lang: en
+    content_type: design_manual
+    priority: 0.82
+    section_regex: '^(?:Chapter\s+\d+\s*:?\s*.*|Section\s+\d+\.\d+.*|\d+\.\d+(?:\.\d+){0,2}\s+\S.*)$'
+    related_documents: [DRMDeskGuide1.0]
+  cbh-gcb-eng:
+    partition: en_handbook
+    doc_role: en_handbook
+    lang: en
+    content_type: narrative
+    priority: 0.72
+    section_regex: '^(?:CHAPTER\s+\d+\s*[–:-].*|\d+\.\d+(?:\.\d+){0,2}\s+\S.*)$'
+    related_documents: [canadian-biosafety-standard]
+  DRMDeskGuide1.0:
+    partition: en_handbook
+    doc_role: en_design_guide
+    lang: en
+    content_type: design_guide
+    priority: 0.68
+    section_regex: '^(?:Chapter\s+\d+\s*:?\s*.*|Section\s+\d+\.\d+.*)$'
+    related_documents: [DRM2.108022024]
+
+# 路由配額：先限制各分區候選，再合併重排，避免單一長文件洗版。
+partition_candidate_quotas:
+  local: {tw_core: 12, en_standard: 8, en_handbook: 4}
+  technical: {tw_core: 5, en_standard: 12, en_handbook: 7}
+  comparison: {tw_core: 8, en_standard: 10, en_handbook: 6}
+  general: {tw_core: 10, en_standard: 9, en_handbook: 5}
+
+# LLM 為每個 child chunk 產生簡短脈絡與固定 JSON metadata；使用低成本模型，快取重用。
+enable_chunk_metadata: true
+metadata_llm_model: "openai:gpt-6-luna"
+metadata_batch_size: 12
+metadata_max_concurrency: 2
+# 單次全量建索引的 metadata 預估費用上限。超過後其餘 chunk 用確定性 JSON，不繼續呼叫 API。
+metadata_max_estimated_cost_usd: 3.0
+metadata_input_usd_per_million_tokens: 0.10
+metadata_output_usd_per_million_tokens: 0.50
+metadata_max_output_tokens_per_batch: 1200
+# 圖片規則解析與鄰近圖說預設啟用；Terra 視覺解讀需使用者主動開啟以控管共用 key。
+enable_figure_vision: false
+vision_llm_model: "openai:gpt-6.1-terra"
+answer_max_tokens: 1200
+query_expansion_max_tokens: 300
+
+# --- 法規／高風險內容的檢索信心閘門（需 reranker 分數）---
+enable_confidence_gate: true
+confidence_threshold: 0.48       # 綜合指標低於此值時拒答；需用評測題庫校準
+rerank_score_threshold: 0.15     # Voyage 相關度分數最低值
+confidence_rerank_weight: 0.55
+confidence_coverage_weight: 0.20
+confidence_agreement_weight: 0.15
+confidence_source_weight: 0.10
+semantic_cache_enabled: true
+semantic_cache_threshold: 0.985
+answer_cache_days: 14
 
 # --- 索引建置 ---
-ingest_batch_size: 128    # OpenAI 或付費帳號建議 128~256；Voyage 免費限速帳號（3 RPM / 10K TPM）請調小為 32~40
+ingest_batch_size: 2      # 低額度 Voyage 3 RPM/10K TPM；小批降低每次 TPM，並逐批保存 checkpoint
+embedding_min_interval_seconds: 20.5 # 避免超過約 3 RPM；總時長會因此較長
 
 # --- 路徑 ---
 rawdata_dir: "rawdata"    # 相對於專案根目錄，會自動掃描所有 PDF（含無副檔名 PDF）
@@ -44,3 +136,4 @@ system_prompt: |
   3. 盡量整合多份文件與頁面的相關細節，給出結構清晰、資訊完整的回答（必要時分點條列）。
   4. 如果檢索內容找不到答案，就直接說「在知識庫中找不到相關內容」。
   5. 回答最後不用自己列來源檔名與頁碼（系統會自動附上）。
+  6. 法規或標準內容須保留適用條件、例外與數值；證據不足時明確指出不足，不可推論補全。

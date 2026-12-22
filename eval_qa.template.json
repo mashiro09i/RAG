@@ -1,0 +1,38 @@
+[
+  {
+    "id": "tw_standard_window_security",
+    "question": "台灣《實驗室生物安全規範》3.2.1 對阻隔屏障上的可開啟窗戶有什麼要求？",
+    "expected_sources": ["實驗室生物安全規範_110.06.04"],
+    "concept_groups": [["可開啟窗戶", "開啟窗戶"], ["蟲害", "害蟲"], ["保全", "security"]]
+  },
+  {
+    "id": "tw_handbook_bsat_startup",
+    "question": "依台灣生物安全指引 20.8.6，新設立的 BSAT 實驗室或保存場所何時可以啟用？",
+    "expected_sources": ["實驗室生物安全指引_110.12.21"],
+    "concept_groups": [["BSAT主管", "BSAT 主管"], ["生安會"], ["疾管署"], ["核准", "核可"], ["啟用"]]
+  },
+  {
+    "id": "cbs_matrix_alternative_bsc_testing",
+    "question": "CBS 5.1.7 在 BSC 無法依 NSF/ANSI 49 認證時，應驗證哪些製造商規格？",
+    "expected_sources": ["canadian-biosafety-standard-third-edition.pdf"],
+    "concept_groups": [["NSF/ANSI 49"], ["HEPA"], ["IEST-RP-CC034.3", "filter test"], ["failure", "失效"], ["alarm", "警報"]]
+  },
+  {
+    "id": "cbh_dual_corridor",
+    "question": "加拿大生物安全手冊 13.2.3.1 說明 clean/dirty dual corridor 設計有什麼用途？",
+    "expected_sources": ["cbh-gcb-eng.pdf"],
+    "concept_groups": [["clean", "清潔"], ["dirty", "污染"], ["personnel movement", "人員移動"], ["animal cubicles", "動物房"]]
+  },
+  {
+    "id": "drm_anteroom_pressure",
+    "question": "DRM2 第 6.6.6 節對 BSL-3/ABSL-3 前室位置和相對壓力有什麼要求？",
+    "expected_sources": ["DRM2.108022024.pdf"],
+    "concept_groups": [["clean corridor", "清潔走廊"], ["negative", "負壓"], ["positive", "正壓"], ["contaminant", "污染物"]]
+  },
+  {
+    "id": "deskguide_bsl3_airflow",
+    "question": "DRM Desk Guide 第 6.6 節要求 BSL-3/ABSL-3 通風氣流往哪個方向，並要避免什麼情況？",
+    "expected_sources": ["DRMDeskGuide1.0.pdf"],
+    "concept_groups": [["lesser to greater contamination", "較低污染至較高污染", "低污染至高污染"], ["air reversal", "氣流逆轉", "氣流反向"]]
+  }
+]
